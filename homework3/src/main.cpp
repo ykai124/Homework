@@ -13,9 +13,6 @@ struct Term {
     Term Set(int c, int e) { coef = c; exp = e; return *this; }
 };
 
-// ==========================================
-// 1. template <class T> class ChainNode
-// ==========================================
 template <class T>
 class ChainNode {
     friend class Chain<T>;
@@ -29,9 +26,6 @@ public:
         : data(element), link(next) {}
 };
 
-// ==========================================
-// 3. template <class T> class ChainIterator
-// ==========================================
 template <class T>
 class ChainIterator {
     friend class Chain<T>;
@@ -65,15 +59,12 @@ public:
     }
 };
 
-// ==========================================
-// 2 & 5. template <class T> class Chain (含 Available Lists)
-// ==========================================
 template <class T>
 class Chain {
     friend class Polynomial<T>;
 private:
     ChainNode<T>* header;              // 表頭節點 (Header Node)
-    static ChainNode<T>* av;           // Available-Space List 指標 (加分項)
+    static ChainNode<T>* av;         
 
 public:
     typedef ChainIterator<T> iterator;
@@ -96,7 +87,7 @@ public:
         }
     }
 
-    // --- Available-Space List 管理函式 (Section 4.5) ---
+  
     static ChainNode<T>* GetNode() {
         ChainNode<T>* x;
         if (av) {
@@ -155,9 +146,6 @@ public:
 template <class T>
 ChainNode<T>* Chain<T>::av = nullptr;
 
-// ==========================================
-// 4. template <class T> class Polynomial
-// ==========================================
 template <class T>
 class Polynomial {
 private:
@@ -169,7 +157,6 @@ public:
         poly.header->data.Set(0, -1); // Header node 的指數設為 -1 (教科書慣例)
     }
 
-    // (c) Copy Constructor
     Polynomial(const Polynomial<T>& a) {
         poly.header->data.Set(0, -1);
         for (typename Chain<Term>::iterator it = a.poly.Begin(); it != a.poly.End(); ++it) {
@@ -177,7 +164,6 @@ public:
         }
     }
 
-    // (d) Assignment Operator
     const Polynomial<T>& operator=(const Polynomial<T>& a) {
         if (this != &a) {
             poly.Clear();
@@ -188,12 +174,9 @@ public:
         return *this;
     }
 
-    // (e) Destructor
     // Chain<Term> 的解構子會自動被呼叫，並透過 RetNode 將節點歸還給 av list
     ~Polynomial() {}
 
-    // (a) Input Operator >>
-    // 格式: n, c1, e1, c2, e2, ..., cn, en
     friend istream& operator>>(istream& is, Polynomial<T>& x) {
         x.poly.Clear();
         int n;
@@ -210,7 +193,6 @@ public:
         return is;
     }
 
-    // (b) Output Operator <<
     friend ostream& operator<<(ostream& os, const Polynomial<T>& x) {
         // 計算非零項數
         int count = 0;
@@ -224,7 +206,6 @@ public:
         return os;
     }
 
-    // (f) Addition: *this + b
     Polynomial<T> operator+(const Polynomial<T>& b) const {
         Term temp;
         typename Chain<Term>::iterator ai = poly.Begin(), bi = b.poly.Begin();
@@ -254,7 +235,6 @@ public:
         return c;
     }
 
-    // (g) Subtraction: *this - b
     Polynomial<T> operator-(const Polynomial<T>& b) const {
         Term temp;
         typename Chain<Term>::iterator ai = poly.Begin(), bi = b.poly.Begin();
@@ -284,7 +264,6 @@ public:
         return c;
     }
 
-    // (h) Multiplication: *this * b
     Polynomial<T> operator*(const Polynomial<T>& b) const {
         Polynomial<T> result;
         for (typename Chain<Term>::iterator ai = poly.Begin(); ai != poly.End(); ++ai) {
@@ -302,7 +281,6 @@ public:
         return result;
     }
 
-    // (i) Evaluate: 代入 x 求值
     float Evaluate(float x) const {
         float sum = 0.0f;
         for (typename Chain<Term>::iterator it = poly.Begin(); it != poly.End(); ++it) {
@@ -312,9 +290,6 @@ public:
     }
 };
 
-// ==========================================
-// 測試主程式 (Main Function)
-// ==========================================
 int main() {
     Polynomial<int> p1, p2;
 
