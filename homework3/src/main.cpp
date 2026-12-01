@@ -3,12 +3,10 @@
 #include <cmath>
 using namespace std;
 
-// 前置宣告
 template <class T> class Chain;
 template <class T> class ChainIterator;
 template <class T> class Polynomial;
 
-// 定義多項式的每一項 (係數與指數)
 struct Term {
     int coef;
     int exp;
