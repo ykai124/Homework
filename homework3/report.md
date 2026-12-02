@@ -417,7 +417,7 @@ int main() {
 * **節點回收與重用（`GetNode` / `RetNode`）**：執行 `Clear()`、指派覆蓋或離開作用域觸發解構子時，節點會透過 `RetNode(first, last)` 接回靜態串列 `av`；後續再次建立或運算時，`GetNode()` 會優先重用 `av` 中的節點[cite: 1, 2]。
 * **記憶體安全檢查**：使用 `g++ -Wall -Wextra -fsanitize=address,undefined` 編譯並執行測試，確認無記憶體洩漏（Memory Leak）、懸空指標或未定義行為。
 
-### 3. 本地編譯與執行指令
+### 3.編譯與執行指令
 ```bash
 g++ -std=c++17 -Wall -Wextra main.cpp -o hw3
 ./hw3
