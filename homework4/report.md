@@ -40,6 +40,7 @@
 
 ## 程式實作
 ```cpp
+
 #41443107
 #include <iostream>
 #include <cmath>
