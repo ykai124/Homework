@@ -1,7 +1,6 @@
 #41443107
 #include <cstring>
 #include <iostream>
-
 using namespace std;
 
 class Matrix {
