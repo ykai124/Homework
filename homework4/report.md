@@ -431,7 +431,7 @@ int main() {
 ```bash
 g++ -std=c++17 -O2 -Wall -Wextra main.cpp -o matrix
 ./matrix < input.txt
-
+```
 ## 結論
 
 
