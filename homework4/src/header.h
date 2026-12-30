@@ -1,4 +1,3 @@
 #41443107
-  
 #include <iostream>
-#include <cstring>
+#include <cmath>
